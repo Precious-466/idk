@@ -1,0 +1,24 @@
+name: CI
+
+on: push
+
+jobs:
+  backend-check:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install backend dependencies
+        working-directory: ./server
+        run: npm install
+
+      - name: Check backend for syntax errors
+        working-directory: ./server
+        run: node --check server.js
